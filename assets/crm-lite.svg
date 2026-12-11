@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" width="1440" height="1000" role="img" aria-labelledby="t">
+  <title id="t">Esquema do CRM Lite: o pedido do site vai para o WhatsApp e para o funil de clientes</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#dcc79a" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#dcc79a" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#dcc79a"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="1000" fill="#18191d"/>
+  <rect width="1440" height="1000" fill="url(#glow)"/>
+  <g font-family="Archivo, system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <!-- Site -->
+    <rect x="80" y="330" width="330" height="300" rx="28" fill="#232429" stroke="#ffffff" stroke-opacity=".16"/>
+    <text x="120" y="390" fill="#dcc79a" font-size="24">Site ou vitrine</text>
+    <rect x="120" y="420" width="250" height="26" rx="13" fill="#ffffff" fill-opacity=".08"/>
+    <rect x="120" y="462" width="190" height="26" rx="13" fill="#ffffff" fill-opacity=".08"/>
+    <rect x="120" y="540" width="250" height="56" rx="28" fill="#dcc79a"/>
+    <text x="245" y="576" fill="#2a2418" font-size="22" text-anchor="middle">Comprar</text>
+
+    <!-- Arrows -->
+    <path d="M410 440 C 520 440, 560 250, 700 250" fill="none" stroke="#dcc79a" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M410 520 C 520 520, 560 660, 700 660" fill="none" stroke="#dcc79a" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <!-- WhatsApp -->
+    <rect x="710" y="150" width="650" height="200" rx="28" fill="#232429" stroke="#ffffff" stroke-opacity=".16"/>
+    <text x="750" y="208" fill="#dcc79a" font-size="24">WhatsApp do atendente</text>
+    <rect x="750" y="232" width="470" height="90" rx="18" fill="#ffffff" fill-opacity=".07"/>
+    <text x="776" y="270" fill="#f1eee7" font-size="22">Olá! Sou Maria e quero um orçamento.</text>
+    <text x="776" y="302" fill="#b4aea4" font-size="20">2x Jogo de tapetes · Pedido TP-4K7M2Q</text>
+
+    <!-- CRM -->
+    <rect x="710" y="420" width="650" height="470" rx="28" fill="#232429" stroke="#ffffff" stroke-opacity=".16"/>
+    <text x="750" y="478" fill="#dcc79a" font-size="24">CRM Lite</text>
+    <text x="1320" y="478" fill="#b4aea4" font-size="20" text-anchor="end">Funil de clientes</text>
+    <g font-size="18" fill="#b4aea4">
+      <rect x="750" y="506" width="180" height="350" rx="18" fill="#ffffff" fill-opacity=".05"/>
+      <text x="770" y="540">Novo</text>
+      <rect x="760" y="556" width="160" height="86" rx="14" fill="#dcc79a" fill-opacity=".18" stroke="#dcc79a" stroke-opacity=".6"/>
+      <text x="776" y="590" fill="#f1eee7" font-size="20">Maria</text>
+      <text x="776" y="620" font-size="16">Pedido pelo site</text>
+      <rect x="760" y="654" width="160" height="70" rx="14" fill="#ffffff" fill-opacity=".07"/>
+      <rect x="945" y="506" width="180" height="350" rx="18" fill="#ffffff" fill-opacity=".05"/>
+      <text x="965" y="540">Contato feito</text>
+      <rect x="955" y="556" width="160" height="70" rx="14" fill="#ffffff" fill-opacity=".07"/>
+      <rect x="1140" y="506" width="180" height="350" rx="18" fill="#ffffff" fill-opacity=".05"/>
+      <text x="1160" y="540">Proposta</text>
+      <rect x="1150" y="556" width="160" height="70" rx="14" fill="#ffffff" fill-opacity=".07"/>
+      <rect x="1150" y="638" width="160" height="70" rx="14" fill="#ffffff" fill-opacity=".07"/>
+    </g>
+  </g>
+</svg>
