@@ -534,3 +534,124 @@ if (field) {
   }).observe(field);
   draw();
 }
+
+// Formulário de orçamento: registra o contato no CRM e abre o WhatsApp.
+// Sem endpoint configurado em crm-config.js, fica só o botão do WhatsApp, como antes.
+const crmConfig = window.PORTFOLIO_CRM || {};
+const crmEnabled = Boolean(crmConfig.endpoint && crmConfig.siteKey);
+const contactForm = document.querySelector("[data-contact-form]");
+const contactDirect = document.querySelector("[data-contact-direct]");
+const contactError = document.querySelector("[data-contact-error]");
+let lastContactSignature = "";
+let lastContactReference = "";
+
+function createContactReference() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  if (window.crypto && window.crypto.getRandomValues) {
+    window.crypto.getRandomValues(bytes);
+  } else {
+    bytes.forEach((_, index) => { bytes[index] = Math.floor(Math.random() * 256); });
+  }
+  return `CT-${Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("")}`;
+}
+
+function readContact(form) {
+  const data = new FormData(form);
+  const value = (key) => String(data.get(key) || "").trim();
+  return {
+    name: value("name"),
+    phone: value("phone"),
+    interest: value("interest"),
+    message: value("message"),
+    website: value("website"),
+  };
+}
+
+function contactProblem(contact) {
+  if (contact.name.length < 2) {
+    return { field: "name", text: "Informe seu nome para eu saber com quem falo." };
+  }
+  const digits = contact.phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 13) {
+    return { field: "phone", text: "Informe seu WhatsApp com DDD, por exemplo (47) 99999-0000." };
+  }
+  return null;
+}
+
+function buildContactMessage(contact, reference) {
+  const lines = [`Olá! Sou ${contact.name}, vim pelo portfólio e quero um orçamento.`];
+  if (contact.interest) {
+    lines.push(`Interesse: ${contact.interest}`);
+  }
+  if (contact.message) {
+    lines.push(contact.message);
+  }
+  lines.push(`Contato ${reference}`);
+  return lines.join("\n");
+}
+
+function sendContactToCrm(contact, reference) {
+  try {
+    fetch(crmConfig.endpoint, {
+      method: "POST",
+      // text/plain evita a checagem prévia de CORS e funciona com keepalive.
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({
+        site_key: crmConfig.siteKey,
+        reference,
+        customer: { name: contact.name, phone: contact.phone },
+        interest: contact.interest,
+        message: contact.message,
+        page_url: window.location.href,
+        website: contact.website,
+      }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (error) {
+    // O WhatsApp abre mesmo se o CRM estiver fora do ar.
+  }
+}
+
+function openWhatsapp(url) {
+  const opened = window.open(url, "_blank");
+  if (opened) {
+    opened.opener = null;
+  } else {
+    window.location.href = url;
+  }
+}
+
+function handleContactSubmit(event) {
+  event.preventDefault();
+  const contact = readContact(contactForm);
+  contactForm.querySelectorAll("[aria-invalid]").forEach((field) => field.removeAttribute("aria-invalid"));
+
+  const problem = contactProblem(contact);
+  if (problem) {
+    const field = contactForm.elements[problem.field];
+    contactError.textContent = problem.text;
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+    return;
+  }
+  contactError.textContent = "";
+
+  const signature = JSON.stringify([contact.name, contact.phone, contact.interest, contact.message]);
+  if (signature !== lastContactSignature) {
+    lastContactSignature = signature;
+    lastContactReference = createContactReference();
+    sendContactToCrm(contact, lastContactReference);
+  }
+
+  const text = buildContactMessage(contact, lastContactReference);
+  openWhatsapp(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`);
+}
+
+if (crmEnabled && contactForm && contactError) {
+  contactForm.hidden = false;
+  if (contactDirect) {
+    contactDirect.hidden = true;
+  }
+  contactForm.addEventListener("submit", handleContactSubmit);
+}
